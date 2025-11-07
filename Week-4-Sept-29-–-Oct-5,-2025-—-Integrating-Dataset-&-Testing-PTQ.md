@@ -13,6 +13,11 @@ ptq_model = quantize_dynamic(base_cpu, {nn.Linear}, dtype=torch.qint8)
  3. Implementing Post-Training Quantization (PTQ)
 I used torch.ao.quantization.quantize_dynamic() to apply 8-bit quantization on the nn.Linear layers.
 I ran into a NoQEngine warning on macOS, which I fixed by setting the quantization backend to QNNPACK (torch.backends.quantized.engine = "qnnpack").
+
+At this stage, my QAT implementation was written but still being debugged, as the qnnpack backend on macOS didn’t fully support int8 inference.
+I left comments in my code to handle this later on Béluga (which uses fbgemm).
+
+Even though I couldn’t yet finalize QAT results, I had a working script structure that automated accuracy, size, and latency testing for each quantization method.
 After conversion, the quantized model was noticeably smaller while maintaining accuracy within ~1 %.
 
  4. Results Snapshot
