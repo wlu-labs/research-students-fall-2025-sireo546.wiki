@@ -6,6 +6,10 @@ I created a small neural network called TrafficNet with two linear layers (7 →
 Average accuracy: ~77 % before quantization.
 Loss decreased steadily each epoch, confirming that the data pipeline and training loop were correct.
 
+For PTQ, I used:
+
+ptq_model = quantize_dynamic(base_cpu, {nn.Linear}, dtype=torch.qint8)
+
  3. Implementing Post-Training Quantization (PTQ)
 I used torch.ao.quantization.quantize_dynamic() to apply 8-bit quantization on the nn.Linear layers.
 I ran into a NoQEngine warning on macOS, which I fixed by setting the quantization backend to QNNPACK (torch.backends.quantized.engine = "qnnpack").
